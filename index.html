@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Resume Builder - User Defined</title>
+<style>
+  :root {--accent:#0ea5a4;--muted:#6b7280;--bg:#f8fafc}
+  body {font-family:'Poppins',sans-serif;background:var(--bg);margin:0;color:#0f172a;}
+  .app {display:grid;grid-template-columns:400px 1fr;gap:20px;max-width:1200px;margin:30px auto;padding:20px;}
+  .card {background:white;border-radius:10px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,0.1);}
+  label {display:block;font-size:13px;margin-top:10px;color:var(--muted);}
+  input, textarea {width:100%;padding:10px;margin-top:5px;border:1px solid #ddd;border-radius:8px;box-sizing:border-box;}
+  textarea {min-height:70px;resize:vertical;}
+  .btn {background:var(--accent);color:#fff;padding:8px 14px;border:none;border-radius:8px;margin-top:10px;cursor:pointer;}
+  .btn.ghost {background:transparent;color:var(--accent);border:1px solid var(--accent);}
+  .controls {display:flex;gap:8px;flex-wrap:wrap;}
+  #resume-wrap {padding:20px;}
+  .resume {width:800px;background:white;padding:30px;border-radius:6px;box-shadow:0 0 10px rgba(0,0,0,0.1);}
+  .r-header {text-align:center;border-bottom:2px solid var(--accent);padding-bottom:10px;}
+  .r-name {font-size:26px;font-weight:700;}
+  .r-contact {color:var(--muted);font-size:14px;}
+  .section {margin-top:20px;}
+  .section h3 {border-bottom:1px solid #ddd;padding-bottom:5px;color:var(--accent);}
+  .muted {color:var(--muted);}
+  ul {margin:5px 0 0 20px;}
+  @media (max-width:900px){.app{grid-template-columns:1fr}}
+  @media print{body{background:white}.app>*:not(#resume-wrap){display:none}.resume{box-shadow:none;border-radius:0;padding:0}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- LEFT: Form -->
+  <div class="card">
+    <h2>Enter Resume Details</h2>
+
+    <label>Full Name</label>
+    <input id="name" placeholder="Enter your name" oninput="updatePreview()">
+
+    <label>Location</label>
+    <input id="location" placeholder="City, State" oninput="updatePreview()">
+
+    <label>Phone</label>
+    <input id="phone" placeholder="+91 xxxxxxx" oninput="updatePreview()">
+
+    <label>Email</label>
+    <input id="email" placeholder="you@example.com" oninput="updatePreview()">
+
+    <label>GitHub</label>
+    <input id="github" placeholder="GitHub Profile Link" oninput="updatePreview()">
+
+    <label>LinkedIn</label>
+    <input id="linkedin" placeholder="LinkedIn Profile Link" oninput="updatePreview()">
+
+    <label>Career Objective</label>
+    <textarea id="objective" placeholder="Write your career objective" oninput="updatePreview()"></textarea>
+
+    <label>Professional Summary</label>
+    <textarea id="summary" placeholder="Write your professional summary" oninput="updatePreview()"></textarea>
+
+    <label>Educational Qualification</label>
+    <textarea id="education" placeholder="Enter your education details" oninput="updatePreview()"></textarea>
+
+    <label>Technical Skills</label>
+    <textarea id="skills" placeholder="List your skills" oninput="updatePreview()"></textarea>
+
+    <label>Projects</label>
+    <textarea id="projects" placeholder="Describe your projects" oninput="updatePreview()"></textarea>
+
+    <label>Certifications</label>
+    <textarea id="certification" placeholder="Enter your certifications" oninput="updatePreview()"></textarea>
+
+    <label>Strengths</label>
+    <textarea id="strengths" placeholder="List your strengths" oninput="updatePreview()"></textarea>
+
+    <label>Languages Known</label>
+    <textarea id="languages" placeholder="List languages you know" oninput="updatePreview()"></textarea>
+
+    <label>Availability</label>
+    <input id="availability" placeholder="Enter your availability or joining date" oninput="updatePreview()">
+
+    <div class="controls">
+      <button class="btn" onclick="downloadPDF()">Download PDF</button>
+      <button class="btn ghost" onclick="printResume()">Print / Save PDF</button>
+      <button class="btn ghost" onclick="exportHTML()">Download .html</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: Resume Preview -->
+  <div id="resume-wrap">
+    <div id="resume" class="resume">
+      <div class="r-header">
+        <div class="r-name" id="r-name">Your Name</div>
+        <div class="r-contact" id="r-contact">Location | Phone | Email</div>
+        <div class="muted" id="r-links">GitHub | LinkedIn</div>
+      </div>
+
+      <div class="section">
+        <h3>Career Objective</h3>
+        <p id="r-objective">Your career objective will appear here.</p>
+      </div>
+
+      <div class="section">
+        <h3>Professional Summary</h3>
+        <p id="r-summary">Your summary will appear here.</p>
+      </div>
+
+      <div class="section">
+        <h3>Educational Qualification</h3>
+        <pre id="r-education" class="muted"></pre>
+      </div>
+
+      <div class="section">
+        <h3>Technical Skills</h3>
+        <pre id="r-skills" class="muted"></pre>
+      </div>
+
+      <div class="section">
+        <h3>Projects</h3>
+        <pre id="r-projects" class="muted"></pre>
+      </div>
+
+      <div class="section">
+        <h3>Certifications</h3>
+        <pre id="r-certification" class="muted"></pre>
+      </div>
+
+      <div class="section">
+        <h3>Strengths</h3>
+        <pre id="r-strengths" class="muted"></pre>
+      </div>
+
+      <div class="section">
+        <h3>Languages Known</h3>
+        <pre id="r-languages" class="muted"></pre>
+      </div>
+
+      <div class="section">
+        <h3>Availability</h3>
+        <p id="r-availability"></p>
+      </div>
+
+      <div class="section">
+        <h3>Declaration</h3>
+        <p>I hereby declare that the above information is true to the best of my knowledge.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- html2pdf library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+
+<script>
+function updatePreview(){
+  const g = id => document.getElementById(id).value || '';
+  document.getElementById('r-name').textContent = g('name') || 'Your Name';
+  document.getElementById('r-contact').textContent = `${g('location') || 'Location'} | ${g('phone') || 'Phone'} | ${g('email') || 'Email'}`;
+  document.getElementById('r-links').textContent = `${g('github') || 'GitHub'} | ${g('linkedin') || 'LinkedIn'}`;
+  document.getElementById('r-objective').textContent = g('objective') || 'Your career objective will appear here.';
+  document.getElementById('r-summary').textContent = g('summary') || 'Your professional summary will appear here.';
+  document.getElementById('r-education').textContent = g('education');
+  document.getElementById('r-skills').textContent = g('skills');
+  document.getElementById('r-projects').textContent = g('projects');
+  document.getElementById('r-certification').textContent = g('certification');
+  document.getElementById('r-strengths').textContent = g('strengths');
+  document.getElementById('r-languages').textContent = g('languages');
+  document.getElementById('r-availability').textContent = g('availability');
+}
+
+function downloadPDF(){
+  const el = document.getElementById('resume');
+  html2pdf().set({
+    margin:0.5,
+    filename:'My_Resume.pdf',
+    jsPDF:{unit:'in',format:'a4',orientation:'portrait'}
+  }).from(el).save();
+}
+
+function printResume(){ window.print(); }
+
+function exportHTML(){
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.download = 'resume.html';
+  a.href = URL.createObjectURL(blob);
+  a.click();
+}
+</script>
+</body>
+</html>
